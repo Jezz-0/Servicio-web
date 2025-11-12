@@ -1,6 +1,7 @@
 const express = require('express')
 const mysql = require('mysql2');
 const app = express()
+app.use(express.json());
 const port = 3000
 //SELECT `id`, `email`, `password` FROM `usuarios` WHERE 1 esta es la base de datos
 const pool = mysql.createPool({
@@ -8,6 +9,7 @@ const pool = mysql.createPool({
   user: 'root',
   database: 'ev01'
 });
+
 //pagina de login
 app.get('/login', async (req, res) => {
   const { email, password } = req.query
@@ -19,6 +21,7 @@ app.get('/login', async (req, res) => {
     res.send('login fallido')
   }
 })
+
 //pagina de registro 
 app.get('/register',async (req, res) => {
   const { email, password } = req.query
