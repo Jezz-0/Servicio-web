@@ -11,8 +11,8 @@ const pool = mysql.createPool({
 });
 
 //pagina de login
-app.post('/login', async (req, res) => {
-  const { email, password } = req.body
+app.get('/login', async (req, res) => {
+  const { email, password } = req.query
   const [rows] = await pool.promise()
   .query('SELECT id, email, password FROM usuarios WHERE email = ? AND password = ?', [email, password]);  
   if (rows.length > 0) {
@@ -23,8 +23,8 @@ app.post('/login', async (req, res) => {
 })
 
 //pagina de registro 
-app.post('/register',async (req, res) => {
-  const { email, password } = req.body
+app.get('/register',async (req, res) => {
+  const { email, password } = req.query
   const [rows] = await pool.promise()
   .query('INSERT INTO usuarios (email, password) VALUES (?, ?)',
      [email, password]);  
